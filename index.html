@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d1d">
+<title>GameZone — Play Something Awesome</title>
+<style>
+:root{--bg:#090d1d;--panel:#121a31;--panel2:#182341;--text:#f4f6ff;--muted:#aab4d1;--purple:#8b5cf6;--cyan:#22d3ee;--line:#293452}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#28205a 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,var(--purple),#5b6df5);color:white;font-weight:750}
+button.secondary{background:#263252;border:1px solid #3a496e}button:disabled{opacity:.45;cursor:not--allowed}
+header{position:sticky;top:0;z-index:5;background:#090d1deF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-size:1.35rem;font-weight:950;letter-spacing:.5px}.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks a{color:var(--muted);text-decoration:none;padding:8px 11px;border-radius:9px}.navlinks a:hover{background:var(--panel2);color:white}
+main{max-width:1160px;margin:auto;padding:28px 20px 70px}
+.hero{padding:36px 30px;border:1px solid #39436b;border-radius:24px;background:linear-gradient(120deg,#201849,#142a49 65%,#103342);display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{color:#8eeeff;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.75rem}
+h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.05;margin:10px 0 14px}.hero p{color:#d3d9ef;max-width:580px}
+.hero-art{font-size:clamp(5rem,13vw,9rem);text-align:center;filter:drop-shadow(0 10px 25px #0008)}
+.stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:20px}.stats strong{color:white}
+.ad-slot{margin:22px 0;border:1px dashed #485474;background:#10172b;border-radius:14px;min-height:76px;display:grid;place-items:center;text-align:center;padding:12px;color:#8995b5;font-size:.85rem}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 15px}.section-head h2{margin:0;font-size:1.5rem}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filters button{background:#182341;color:#cbd5ef;border:1px solid #2e3a5d}.filters button.active{background:var(--purple);color:white;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game-card{background:linear-gradient(160deg,#182341,#11182c);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.game-card:hover{transform:translateY(-3px);border-color:#6574bd}
+.thumb{height:142px;display:grid;place-items:center;font-size:4.2rem;background:radial-gradient(circle at 50% 80%,#3b347d,#1a2344 70%)}
+.card-body{padding:15px}.card-body h3{margin:0 0 5px}.card-body p{margin:0 0 14px;color:var(--muted);font-size:.9rem}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.tag{font-size:.75rem;color:#b9c7ed;background:#253253;padding:5px 9px;border-radius:99px}
+.game-area{display:none;margin-top:26px;background:#111a31;border:1px solid #354267;border-radius:20px;padding:20px}.game-area.show{display:block}.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.game-top h2{margin:0}.playbox{margin-top:16px;min-height:260px;border-radius:15px;background:#0b1123;border:1px solid #273353;display:grid;place-items:center;padding:20px;text-align:center}
+.big-number{font-size:3rem;font-weight:900}.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(48px,75px));gap:9px;justify-content:center}.memory-card{height:68px;background:#29365c;font-size:1.6rem;padding:0}.memory-card.revealed{background:#344c72}.target{width:105px;height:105px;border-radius:50%;font-size:2rem;background:linear-gradient(140deg,#22d3ee,#4770e9);box-shadow:0 0 35px #22d3ee66}
+input{background:#0b1123;border:1px solid #3a496e;color:white;border-radius:10px;padding:10px;width:120px}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:25px 20px;text-align:center;font-size:.85rem}
+.modal-note{color:var(--muted);font-size:.9rem}.scoreline{color:#a5f3fc;font-weight:800}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:26px 22px}.hero-art{display:none}.grid{grid-template-columns:repeat(2,1fr)}.nav{align-items:flex-start;flex-direction:column}.navlinks{width:100%}}
+@media(max-width:480px){main{padding:18px 14px 50px}.grid{grid-template-columns:1fr}.thumb{height:125px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">🎮 GAME<span>ZONE</span></div>
+  <nav class="navlinks"><a href="#games">Games</a><a href="#leaderboard">Scores</a><a href="#about">About</a></nav>
+</div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">Your next favorite game is here</div><h1>Play more.<br>Have more fun.</h1>
+ <p>Jump into quick arcade challenges, puzzles, and brain games. No downloads. Just press play.</p>
+ <button onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Explore games ↓</button>
+ <div class="stats"><span><strong>3</strong> playable games</span><span><strong>Free</strong> to play</span><span><strong>Any device</strong></span></div></div>
+ <div class="hero-art" aria-hidden="true">🕹️</div>
+</section>
+<div class="ad-slot"><div>ADVERTISEMENT SPACE<br><small>Ad network placement can go here after approval</small></div></div>
+<section id="games">
+ <div class="section-head"><div><h2>Choose your game</h2><p>Pick a challenge and beat your best score.</p></div></div>
+ <div class="filters">
+  <button class="active" data-filter="All">All games</button><button data-filter="Arcade">Arcade</button><button data-filter="Puzzle">Puzzle</button><button data-filter="Brain">Brain</button>
+ </div>
+ <div class="grid">
+  <article class="game-card" data-category="Arcade"><div class="thumb">🎯</div><div class="card-body"><h3>Reaction Rush</h3><p>Tap the target as fast as you can. How quick are you?</p><div class="card-bottom"><span class="tag">Arcade</span><button onclick="openGame('reaction')">Play now</button></div></div></article>
+  <article class="game-card" data-category="Puzzle"><div class="thumb">🧠</div><div class="card-body"><h3>Memory Match</h3><p>Flip cards and find all matching pairs.</p><div class="card-bottom"><span class="tag">Puzzle</span><button onclick="openGame('memory')">Play now</button></div></div></article>
+  <article class="game-card" data-category="Brain"><div class="thumb">🔢</div><div class="card-body"><h3>Number Guess</h3><p>Can you guess the secret number in fewer tries?</p><div class="card-bottom"><span class="tag">Brain</span><button onclick="openGame('guess')">Play now</button></div></div></article>
+ </div>
+</section>
+<section class="game-area" id="gameArea">
+ <div class="game-top"><h2 id="gameTitle">Game</h2><button class="secondary" onclick="closeGame()">✕ Close game</button></div>
+ <div class="playbox" id="playbox"></div>
+ <div class="ad-slot"><div>ADVERTISEMENT SPACE<br><small>Keep gameplay fair: never cover game controls with ads.</small></div></div>
+ <div class="modal-note">Your best scores are saved on this device.</div>
+</section>
+<section id="leaderboard">
+ <div class="section-head"><div><h2>Your personal bests</h2><p>Local scores saved in this browser.</p></div><button class="secondary" onclick="resetScores()">Reset scores</button></div>
+ <div class="grid" id="scores"></div>
+</section>
+<section id="about"><div class="section-head"><div><h2>Welcome to GameZone</h2><p>More games are coming. Have a suggestion? Add your idea when you build the next version.</p></div></div></section>
+</main>
+<footer>© <span id="year"></span> GameZone. Built for fun. • Privacy • Contact</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/*
+  Configure these two values from Supabase:
+  Project Settings -> API -> Project URL and anon/public key.
+  Never put a service_role key in browser code.
+*/
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE";
+let sb = null;
+let currentUser = null;
+
+const authMessage = (msg) => { const el=document.getElementById('authMessage'); if(el) el.textContent=msg; };
+function authConfigured(){
+ return window.supabase && SUPABASE_URL.startsWith('https://') &&
+        !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
+}
+async function refreshAuthUI(){
+ const state=document.getElementById('authState');
+ const signOut=document.getElementById('signOutBtn');
+ if(!state) return;
+ if(currentUser){
+   state.textContent='Signed in: '+currentUser.email;
+   signOut.style.display='inline-block';
+ }else{
+   state.textContent='Not signed in';
+   signOut.style.display='none';
+ }
+}
+async function initSupabaseAuth(){
+ if(!authConfigured()){
+   authMessage('Setup needed: add your Supabase Project URL and anon public key in index.html. See SETUP.md.');
+   return;
+ }
+ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const {data:{session}}=await sb.auth.getSession();
+ currentUser=session?.user||null;
+ await refreshAuthUI();
+ sb.auth.onAuthStateChange((_event,session)=>{
+   currentUser=session?.user||null;
+   refreshAuthUI();
+ });
+}
+async function doEmailAuth(mode){
+ if(!sb){authMessage('Supabase is not configured yet. Follow SETUP.md first.');return;}
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ if(!email||password.length<8){authMessage('Enter a valid email and a password with at least 8 characters.');return;}
+ authMessage('Working…');
+ const result=mode==='signup'
+   ? await sb.auth.signUp({email,password})
+   : await sb.auth.signInWithPassword({email,password});
+ if(result.error){authMessage(result.error.message);return;}
+ if(mode==='signup'&&!result.data.session){
+   authMessage('Check your email for the confirmation link, then sign in.');
+ }else{
+   currentUser=result.data.user||null;
+   authMessage(mode==='signup'?'Account created.':'You are signed in.');
+   await refreshAuthUI();
+ }
+}
+document.getElementById('signUpBtn').addEventListener('click',()=>doEmailAuth('signup'));
+document.getElementById('signInBtn').addEventListener('click',()=>doEmailAuth('signin'));
+document.getElementById('googleBtn').addEventListener('click',async()=>{
+ if(!sb){authMessage('Supabase is not configured yet. Follow SETUP.md first.');return;}
+ const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname}});
+ if(error)authMessage(error.message);
+});
+document.getElementById('signOutBtn').addEventListener('click',async()=>{
+ if(!sb)return;const {error}=await sb.auth.signOut();
+ if(error){authMessage(error.message);return;}
+ currentUser=null;authMessage('Signed out.');await refreshAuthUI();
+});
+initSupabaseAuth();
+</script>
+
+<script>
+const bestKey='gamezone_bests_v1';
+let best=JSON.parse(localStorage.getItem(bestKey)||'{}');
+const save=()=>{localStorage.setItem(bestKey,JSON.stringify(best));renderScores()};
+function setBest(key,val){if(!best[key]||val>best[key]){best[key]=val;save()}}
+function renderScores(){
+ const names={reaction:'Reaction Rush (hits)',memory:'Memory Match (fewest moves)',guess:'Number Guess (fewest tries)'};
+ document.getElementById('scores').innerHTML=Object.entries(names).map(([k,n])=>`<article class="game-card"><div class="card-body"><h3>${n}</h3><div class="scoreline">${best[k]??'—'} ${best[k]?'best':'No score yet'}</div></div></article>`).join('');
+}
+document.getElementById('year').textContent=new Date().getFullYear();renderScores();
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.game-card[data-category]').forEach(c=>c.style.display=b.dataset.filter==='All'||c.dataset.category===b.dataset.filter?'':'none')}));
+const area=document.getElementById('gameArea'),box=document.getElementById('playbox'),title=document.getElementById('gameTitle');
+function openGame(which){area.classList.add('show');area.scrollIntoView({behavior:'smooth',block:'start'});if(which==='reaction')reaction();if(which==='memory')memory();if(which==='guess')guess()}
+function closeGame(){area.classList.remove('show');box.innerHTML=''}
+function reaction(){
+ title.textContent='🎯 Reaction Rush';let hits=0,started=false,remaining=20,timer;
+ box.innerHTML=`<div><div class="big-number" id="rTime">20</div><p>Hit the target as many times as you can in 20 seconds.</p><button id="rStart">Start game</button><div id="rPlay" style="margin-top:18px"></div><p id="rMsg" class="scoreline"></p></div>`;
+ document.getElementById('rStart').onclick=()=>{hits=0;remaining=20;started=true;document.getElementById('rMsg').textContent='';document.getElementById('rStart').disabled=true;spawn();timer=setInterval(()=>{remaining--;document.getElementById('rTime').textContent=remaining;if(remaining<=0){clearInterval(timer);started=false;document.getElementById('rPlay').innerHTML='';setBest('reaction',hits);document.getElementById('rMsg').textContent=`Time! You scored ${hits} hits.`;document.getElementById('rStart').disabled=false}},1000)};
+ function spawn(){if(!started)return;document.getElementById('rPlay').innerHTML='<button class="target" aria-label="Tap target">●</button>';document.querySelector('.target').onclick=()=>{if(!started)return;hits++;document.getElementById('rMsg').textContent=`Hits: ${hits}`;spawn()}}
+}
+function memory(){
+ title.textContent='🧠 Memory Match';const icons=['🍒','🚀','🐸','⭐','🍒','🚀','🐸','⭐'];let deck=[...icons].sort(()=>Math.random()-.5),first=null,lock=false,moves=0,matched=0;
+ box.innerHTML=`<div><p>Find all four pairs. Moves: <strong id="mMoves">0</strong></p><div class="memory-grid" id="mGrid"></div><p id="mMsg" class="scoreline"></p><button class="secondary" id="mAgain">Shuffle & restart</button></div>`;
+ const grid=document.getElementById('mGrid');
+ function draw(){grid.innerHTML='';deck.forEach((v,i)=>{const b=document.createElement('button');b.className='memory-card';b.textContent='?';b.onclick=()=>flip(i,b);grid.appendChild(b)})}
+ function flip(i,b){if(lock||b.classList.contains('revealed')||b.dataset.done)return;b.textContent=deck[i];b.classList.add('revealed');if(first===null){first={i,b};return}moves++;document.getElementById('mMoves').textContent=moves;if(deck[first.i]===deck[i]){first.b.dataset.done='1';b.dataset.done='1';matched+=2;first=null;if(matched===8){setBest('memory',best.memory?Math.min(best.memory,moves):moves);document.getElementById('mMsg').textContent=`You matched every pair in ${moves} moves!`}}else{lock=true;let old=first;first=null;setTimeout(()=>{old.b.textContent='?';b.textContent='?';old.b.classList.remove('revealed');b.classList.remove('revealed');lock=false},750)}}
+ document.getElementById('mAgain').onclick=()=>openGame('memory');draw();
+}
+function guess(){
+ title.textContent='🔢 Number Guess';let secret=Math.floor(Math.random()*100)+1,tries=0,done=false;
+ box.innerHTML=`<div><p>I'm thinking of a number from 1 to 100.</p><input id="gInput" type="number" min="1" max="100" placeholder="1–100"><button id="gGo">Guess</button><p id="gMsg" class="scoreline">Make your first guess!</p><p>Tries: <strong id="gTries">0</strong></p><button class="secondary" id="gAgain">New number</button></div>`;
+ const input=document.getElementById('gInput');
+ function submit(){if(done)return;let n=Number(input.value);if(!Number.isInteger(n)||n<1||n>100){document.getElementById('gMsg').textContent='Enter a whole number from 1 to 100.';return}tries++;document.getElementById('gTries').textContent=tries;if(n===secret){done=true;setBest('guess',best.guess?Math.min(best.guess,tries):tries);document.getElementById('gMsg').textContent=`Correct! You got it in ${tries} tries!`}else document.getElementById('gMsg').textContent=n<secret?'Too low — try higher!':'Too high — try lower!';input.value='';input.focus()}
+ document.getElementById('gGo').onclick=submit;input.onkeydown=e=>{if(e.key==='Enter')submit()};document.getElementById('gAgain').onclick=()=>openGame('guess');
+}
+function resetScores(){if(confirm('Clear your saved personal bests on this device?')){best={};save()}}
+</script>
+</body></html>
